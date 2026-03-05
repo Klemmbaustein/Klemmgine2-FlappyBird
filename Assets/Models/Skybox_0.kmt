@@ -1,0 +1,12 @@
+{
+	"u_skycolor": obj = {
+		"type": int = 3;
+		"val": vec3 = <0.3 0.6 1>;
+	};
+	"u_horizoncolor": obj = {
+		"type": int = 3;
+		"val": vec3 = <0.7 0.8 1>;
+	};
+	"vertexShader": str = "res:shader/basic.vert";
+	"fragmentShader": str = "res:shader/sky.frag";
+}

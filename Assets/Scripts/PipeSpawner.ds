@@ -1,0 +1,35 @@
+using engine
+using system::math
+
+class PipeSpawner : SceneObject
+{
+	float timer = 0
+
+	[Export]
+	float delay = 3.0
+
+	[Export]
+	float speed = 10.0
+
+	[Export]
+	AssetRef pipeMesh = new("cube.kmdl")
+
+	float spawnTime = 0
+
+	override fn update()
+	{
+		if timer <= 0
+		{
+			timer = delay
+
+			const newPipe = getScene().createNewObject<Pipe>()
+
+			newPipe.position = this.position + new(0, sin(spawnTime) * 10, 0)
+			newPipe.loadMesh(pipeMesh)
+			newPipe.speed = this.speed
+			spawnTime += timer
+		}
+
+		timer -= getDelta()
+	}
+}

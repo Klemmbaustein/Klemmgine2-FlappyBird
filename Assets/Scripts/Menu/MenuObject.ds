@@ -1,0 +1,14 @@
+using engine
+class MenuObject : SceneObject
+{
+	override fn onBegin()
+	{
+		const camera = new CameraComponent()
+
+		attach(camera)
+		camera.setFOV(40)
+		camera.use()
+
+		_ = new MenuUI()
+	}
+}

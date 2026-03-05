@@ -1,0 +1,62 @@
+element MenuUI : Canvas
+{
+	size = 100%
+	position = -1
+
+	allAlign = centered
+
+	child UIBackground
+	{
+		opacity = 0.6
+		color = 0
+
+		orientation = vertical
+		horizontalAlign = centered
+
+		child UIText
+		{
+			upPadding = 10px
+			text = "Flappy Bird"
+			size = 40px
+			color = 1
+		}
+
+		child UIText
+		{
+			size = 20px
+			color = 1
+			text = "In 3D (and worse)"
+		}
+
+		child UIButton play
+		{
+			padding = 15px
+			color = 0
+			border = 1px
+			borderColor = 1
+			width = 300px
+
+			horizontalAlign = centered
+			child UIText
+			{
+				padding = 5px
+				text = "Play"
+				size = 20px
+				color = 1
+			}
+		}
+	}
+
+	script
+	{
+		using engine::input
+		using engine
+		fn new()
+		{
+			setShowMouseCursor(true)
+			play.setOnClicked(fn() {
+				openScene("Game")
+			})
+		}
+	}
+}

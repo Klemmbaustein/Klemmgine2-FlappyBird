@@ -1,0 +1,91 @@
+element GameOverUI : Canvas
+{
+	position = -1
+	size = 100%
+
+	allAlign = centered
+
+	child UIBackground
+	{
+		color = 0
+		opacity = 0.6
+		horizontalAlign = centered
+		orientation = vertical
+
+		child UIText
+		{
+			color = 1
+
+			text = "Game Over"
+			size = 30px
+			padding = 15px
+		}
+
+		child UIText score
+		{
+			color = 1
+			text = "Score"
+			size = 20px
+		}
+
+		child UIBox
+		{
+			upPadding = 15px
+			child ResultButton retry
+			{
+				Text = "Retry"
+			}
+
+			child ResultButton exit
+			{
+				Text = "Exit"
+			}
+		}
+	}
+
+	script
+	{
+		using system::err
+		using engine::input
+		using engine
+
+		fn new(Bird player)
+		{
+			setShowMouseCursor(true)
+			retry.btn.setOnClicked(fn() {
+				openScene("Game")
+			})
+
+			exit.btn.setOnClicked(fn() {
+				openScene("Menu")
+			})
+
+			int scoreText = player.score
+
+			score.setText($"Score: {scoreText}")
+		}
+	}
+}
+
+element ResultButton
+{
+	var Text = ""
+
+	child UIButton btn
+	{
+		allAlign = centered
+		width = 200px
+		padding = 5px
+		border = 1px
+		color = 0
+		borderColor = 1
+
+		child UIText
+		{
+			size = 20px
+			text = Text
+			padding = 5px
+			color = 1
+		}
+	}
+}

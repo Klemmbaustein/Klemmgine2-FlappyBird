@@ -1,0 +1,34 @@
+using engine
+
+class Pipe : SceneObject
+{
+	float speed = 10.0
+
+	bool stopped = false
+
+	fn loadMesh(AssetRef mesh)
+	{
+		MeshComponent mesh1 = new()
+		attach(mesh1)
+		mesh1.load(mesh)
+
+		CollisionComponent collider = new()
+		attach(collider)
+		collider.load(mesh)
+	}
+
+	override fn update()
+	{
+		if stopped
+		{
+			return
+		}
+
+		this.position.z += getDelta() * speed
+
+		if position.z > 30.0
+		{
+			destroy()
+		}
+	}
+}

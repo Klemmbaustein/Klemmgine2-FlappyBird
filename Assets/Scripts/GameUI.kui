@@ -1,0 +1,39 @@
+element GameUI : Canvas
+{
+	size = 100%
+	position = -1
+
+	child UIBackground
+	{
+		padding = 15px
+		color = 0
+		opacity = 0.6
+		border = 1px
+		borderColor = (1, 1, 1)
+
+		child UIText score
+		{
+			color = 1
+			size = 20px
+			text = "Score"
+			padding = 15px
+		}
+	}
+
+	script
+	{
+		Bird? player
+
+		fn new(Bird player)
+		{
+			this.player = player
+		}
+
+		override fn update()
+		{
+			int playerScoreInt = player.score
+
+			score.setText($"Score: {playerScoreInt}")
+		}
+	}
+}

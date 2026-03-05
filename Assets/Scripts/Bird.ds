@@ -1,0 +1,106 @@
+using engine::input
+using engine
+
+class Bird : SceneObject
+{
+	[Export visible=false]
+	AssetRef model = new("Bird.kmdl")
+
+	MeshComponent mesh = new()
+
+	CameraComponent camera = new()
+
+	PhysicsComponent collider = new()
+
+	float verticalVelocity = 0
+
+	[Export]
+	float gravity = 20
+
+	[Export]
+	float jumpHeight = 1
+
+	bool stopped = false
+
+	float score = 0
+
+	override fn onBegin()
+	{
+		setShowMouseCursor(false)
+		attach(mesh)
+
+		mesh.load(model)
+
+		attach(camera)
+
+		mesh.attach(collider)
+
+		collider.createBox(MotionType::static, Layer::static)
+
+		camera.rotation.y = 90
+		camera.position.x = 40.0
+		camera.setFOV(40)
+		camera.use()
+
+		_ = new GameUI(this)
+	}
+
+	override fn update()
+	{
+		if stopped
+		{
+			return
+		}
+
+		this.score += getDelta()
+
+		if isLMBClicked()
+		{
+			verticalVelocity += jumpHeight
+		}
+
+		if mesh.position.y > 18 or mesh.position.y < -18
+		{
+			stop()
+		}
+
+		verticalVelocity -= getDelta()
+
+		mesh.position.y += verticalVelocity * getDelta() * gravity
+		mesh.rotation.p = verticalVelocity * 45
+
+		const overlapped = collider.collisionTest(Layer::static)
+
+		for const hit = overlapped
+		{
+			if hit.getHitObject() is Pipe
+			{
+				stop()
+			}
+		}
+	}
+
+	fn stop()
+	{
+		_ = new GameOverUI(this)
+
+		stopped = true
+
+		for const obj = getScene().getObjects()
+		{
+			const pipe = obj as Pipe?
+
+			if pipe != null
+			{
+				pipe.stopped = true
+			}
+
+			const spawner = obj as PipeSpawner?
+
+			if spawner != null
+			{
+				spawner.destroy()
+			}
+		}
+	}
+}
