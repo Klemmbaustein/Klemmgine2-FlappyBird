@@ -1,5 +1,5 @@
 {
 	"name": "FlappyBird",
-	"engineVersion": "Klemmgine 2.0.0-dev0",
-	"startupScene": "Assets/Scenes/Game.kts"
+	"engineVersion": "Klemmgine 2.0.0-dev1",
+	"startupScene": "Assets/Scenes/Menu.kts"
 }

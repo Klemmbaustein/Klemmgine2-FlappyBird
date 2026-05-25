@@ -82,6 +82,11 @@ class Bird : SceneObject
 
 	fn stop()
 	{
+		if stopped
+		{
+			return
+		}
+
 		_ = new GameOverUI(this)
 
 		stopped = true

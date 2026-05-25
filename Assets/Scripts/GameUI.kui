@@ -31,9 +31,7 @@ element GameUI : Canvas
 
 		override fn update()
 		{
-			int playerScoreInt = player.score
-
-			score.setText($"Score: {playerScoreInt}")
+			score.setText($"Score: {player.score as int}")
 		}
 	}
 }
